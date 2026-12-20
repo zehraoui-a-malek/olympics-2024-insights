@@ -137,9 +137,6 @@ pytest tests/
 | [Name A] | Prediction model, Overview & Prediction tabs, W&B experiment tracking |
 | [Name B] | Clustering model, Geography/Profile/Schedule tabs, W&B inference logging |
  
-## License
- 
-[Choose a license — e.g., MIT]
  
 ## Acknowledgments
  
