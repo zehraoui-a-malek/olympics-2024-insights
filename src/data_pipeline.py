@@ -1,4 +1,4 @@
-"""Data loading, cleaning and caching for the Paris 2024 dataset.
+"""Data loading, cleaning and caching .
 
 The prediction dataset is stored as one row per athlete / sport / event, with
 only pre-event profile features (plus the medal target) so downstream models
