@@ -1,0 +1,23 @@
+{
+  "tau": 6.615155634697449,
+  "features": [
+    "n_athletes",
+    "n_sports",
+    "mix_entropy",
+    "share_aquatics",
+    "share_athletics",
+    "share_combat_strength",
+    "share_cycling",
+    "share_gymnastics",
+    "share_precision_other",
+    "share_racket",
+    "share_team_ball",
+    "share_urban_action",
+    "share_water_boat"
+  ],
+  "config": {
+    "algo": "kmeans",
+    "k": 6,
+    "init": "k-means++"
+  }
+}
