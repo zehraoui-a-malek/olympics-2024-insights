@@ -1,0 +1,7 @@
+cluster,n_athletes,n_sports,mix_entropy,share_aquatics,share_athletics,share_combat_strength,share_cycling,share_gymnastics,share_precision_other,share_racket,share_team_ball,share_urban_action,share_water_boat,Total,Gold Medal,medals_per_athlete,n_countries,avg_confidence,name
+0,4.933,3.378,0.824,0.211,0.252,0.134,0.041,0.019,0.081,0.038,0.131,0.013,0.08,0.122,0.033,0.019,90,0.624,Small Delegations
+1,48.824,9.647,0.597,0.073,0.114,0.097,0.013,0.005,0.029,0.024,0.569,0.005,0.07,1.353,0.353,0.017,17,0.774,Team-Ball Nations
+2,48.4,14.76,0.847,0.112,0.149,0.15,0.062,0.02,0.181,0.143,0.052,0.022,0.109,3.84,1.2,0.058,25,0.616,Precision & Racket Nations
+3,32.333,10.167,0.729,0.11,0.142,0.428,0.022,0.041,0.082,0.034,0.08,0.006,0.056,3.667,0.933,0.122,30,0.607,Combat Sports Nations
+4,229.906,27.469,0.845,0.092,0.174,0.089,0.068,0.028,0.088,0.039,0.264,0.025,0.133,24.156,7.875,0.084,32,0.65,Large All-Round Delegations
+5,25.167,3.167,0.503,0.091,0.652,0.078,0.027,0.006,0.021,0.011,0.083,0.005,0.026,2.5,0.833,0.079,12,0.797,Athletics Specialists

@@ -1,0 +1,47 @@
+{
+  "feature_set": "mix_lean_e",
+  "features": [
+    "n_athletes",
+    "n_sports",
+    "mix_entropy",
+    "share_aquatics",
+    "share_athletics",
+    "share_combat_strength",
+    "share_cycling",
+    "share_gymnastics",
+    "share_precision_other",
+    "share_racket",
+    "share_team_ball",
+    "share_urban_action",
+    "share_water_boat"
+  ],
+  "model_config": {
+    "algo": "kmeans",
+    "k": 6,
+    "init": "k-means++"
+  },
+  "tau": 6.615263112681165,
+  "global_share": {
+    "aquatics": 0.10309555854643337,
+    "athletics": 0.1812471960520413,
+    "combat_strength": 0.12857783759533423,
+    "cycling": 0.05240017945266936,
+    "gymnastics": 0.02835352175863616,
+    "precision_other": 0.09125168236877523,
+    "racket": 0.04719605204127411,
+    "team_ball": 0.24378645132346344,
+    "urban_action": 0.02126514131897712,
+    "water_boat": 0.1028263795423957
+  },
+  "metrics": {
+    "n_clusters": 6.0,
+    "min_size": 12.0,
+    "noise_frac": 0.0,
+    "silhouette": 0.25997860364299236,
+    "davies_bouldin": 1.4666679165214591,
+    "calinski": 38.60609489638939,
+    "stability": 0.8835200575664416
+  },
+  "n_countries": 206,
+  "sklearn_version": "1.10.0"
+}

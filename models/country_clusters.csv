@@ -1,0 +1,207 @@
+country_code,cluster,confidence,cluster_name
+AFG,0,0.5861704406022334,Small Delegations
+AIN,2,0.6718986843807606,Precision & Racket Nations
+ALB,0,0.46813971767389817,Small Delegations
+ALG,3,0.5634367553055717,Combat Sports Nations
+AND,0,0.6292132539037272,Small Delegations
+ANG,1,0.8543156431858929,Team-Ball Nations
+ANT,0,0.7355452136113753,Small Delegations
+ARG,1,0.7394704944904377,Team-Ball Nations
+ARM,3,0.840168134145612,Combat Sports Nations
+ARU,0,0.5072373898999689,Small Delegations
+ASA,0,0.7774314694411804,Small Delegations
+AUS,4,0.856181782532618,Large All-Round Delegations
+AUT,2,0.6113899632349635,Precision & Racket Nations
+AZE,3,0.8999311201576478,Combat Sports Nations
+BAH,5,0.9691081308435966,Athletics Specialists
+BAN,0,0.622097850896706,Small Delegations
+BAR,0,0.6635302821861356,Small Delegations
+BDI,0,0.563683781093533,Small Delegations
+BEL,4,0.7337624785011397,Large All-Round Delegations
+BEN,0,0.6779905258585229,Small Delegations
+BER,0,0.45669226350463765,Small Delegations
+BHU,0,0.6678367546516049,Small Delegations
+BIH,0,0.5995902636725171,Small Delegations
+BIZ,0,0.7309451057018864,Small Delegations
+BOL,0,0.7646337460175762,Small Delegations
+BOT,5,0.9154734862984742,Athletics Specialists
+BRA,4,0.8059582571064328,Large All-Round Delegations
+BRN,5,0.4564439898909306,Athletics Specialists
+BRU,0,0.8031811532119307,Small Delegations
+BUL,3,0.7575110275238207,Combat Sports Nations
+BUR,0,0.5145407151783126,Small Delegations
+CAF,0,0.6976761151174158,Small Delegations
+CAM,0,0.8031811532119307,Small Delegations
+CAN,4,0.7836585285124128,Large All-Round Delegations
+CAY,0,0.7500210631753893,Small Delegations
+CGO,0,0.6880708031971916,Small Delegations
+CHA,0,0.463865339760519,Small Delegations
+CHI,2,0.6770906793676488,Precision & Racket Nations
+CHN,4,0.7179688969150472,Large All-Round Delegations
+CIV,5,0.4676703255683779,Athletics Specialists
+CMR,0,0.6051739845031553,Small Delegations
+COD,0,0.4768348280798692,Small Delegations
+COK,0,0.7774314694411804,Small Delegations
+COL,4,0.6037715753916173,Large All-Round Delegations
+COM,0,0.7500210631753893,Small Delegations
+CPV,3,0.4804334382769908,Combat Sports Nations
+CRC,0,0.6265854608894744,Small Delegations
+CRO,4,0.409891214847431,Large All-Round Delegations
+CUB,3,0.4701742264143142,Combat Sports Nations
+CYP,0,0.31634435308774006,Small Delegations
+CZE,2,0.5997002699833881,Precision & Racket Nations
+DEN,4,0.5876110509742459,Large All-Round Delegations
+DJI,0,0.563683781093533,Small Delegations
+DMA,0,0.7646337460175762,Small Delegations
+DOM,1,0.7193853086632641,Team-Ball Nations
+ECU,3,0.4246018199847685,Combat Sports Nations
+EGY,3,0.45967546956290983,Combat Sports Nations
+EOR,3,0.4066657648676166,Combat Sports Nations
+ERI,5,0.623265496192272,Athletics Specialists
+ESA,2,0.5633837570930904,Precision & Racket Nations
+ESP,4,0.8024916759114996,Large All-Round Delegations
+EST,2,0.48253501292754,Precision & Racket Nations
+ETH,5,0.9945169985285509,Athletics Specialists
+FIJ,1,0.9511227793753396,Team-Ball Nations
+FIN,2,0.4135522489286416,Precision & Racket Nations
+FRA,4,0.8357948386711394,Large All-Round Delegations
+FSM,0,0.8031811532119307,Small Delegations
+GAB,0,0.5754215842858168,Small Delegations
+GAM,0,0.5431997849438176,Small Delegations
+GBR,4,0.7726388225317654,Large All-Round Delegations
+GBS,3,0.5269487885319922,Combat Sports Nations
+GEO,3,0.9174922774463908,Combat Sports Nations
+GEQ,0,0.7327214721691063,Small Delegations
+GER,4,0.8269974153584321,Large All-Round Delegations
+GHA,5,0.6526216561535761,Athletics Specialists
+GRE,1,0.33656988052044895,Team-Ball Nations
+GRN,0,0.587404935322491,Small Delegations
+GUA,2,0.4654492759881193,Precision & Racket Nations
+GUI,1,0.9153911631429089,Team-Ball Nations
+GUM,3,0.4795130530923225,Combat Sports Nations
+GUY,0,0.6887161635778095,Small Delegations
+HAI,0,0.48802597690043825,Small Delegations
+HKG,2,0.6861380648836408,Precision & Racket Nations
+HON,0,0.6976761151174158,Small Delegations
+HUN,4,0.3988367271553356,Large All-Round Delegations
+INA,2,0.8493236401163036,Precision & Racket Nations
+IND,2,0.5427174584066328,Precision & Racket Nations
+IRI,3,0.47626636008472667,Combat Sports Nations
+IRL,4,0.5532438336968808,Large All-Round Delegations
+IRQ,1,0.9474777765305747,Team-Ball Nations
+ISL,0,0.622097850896706,Small Delegations
+ISR,4,0.4984840066596345,Large All-Round Delegations
+ISV,0,0.6182247236178474,Small Delegations
+ITA,4,0.7355612141736262,Large All-Round Delegations
+IVB,0,0.5471814236347862,Small Delegations
+JAM,5,0.9960661626051067,Athletics Specialists
+JOR,3,0.7156635368280677,Combat Sports Nations
+JPN,4,0.7905988435611522,Large All-Round Delegations
+KAZ,2,0.49918183163435104,Precision & Racket Nations
+KEN,5,0.7771986985059398,Athletics Specialists
+KGZ,3,0.7929844396001638,Combat Sports Nations
+KIR,0,0.4215516963296589,Small Delegations
+KOR,2,0.5080489714555341,Precision & Racket Nations
+KOS,3,0.6071001577696972,Combat Sports Nations
+KSA,0,0.5169242238283167,Small Delegations
+KUW,0,0.4778162381743559,Small Delegations
+LAO,0,0.729709446044806,Small Delegations
+LAT,4,0.34212409030463914,Large All-Round Delegations
+LBA,0,0.5698936071947959,Small Delegations
+LBN,2,0.5195084549657507,Precision & Racket Nations
+LBR,5,0.8937449872658761,Athletics Specialists
+LCA,0,0.6897310201809034,Small Delegations
+LES,0,0.5414210028111452,Small Delegations
+LIE,0,0.6683088718169804,Small Delegations
+LTU,4,0.5996293425306655,Large All-Round Delegations
+LUX,2,0.6928146280144185,Precision & Racket Nations
+MAD,0,0.5156037655018608,Small Delegations
+MAR,4,0.5718567751947912,Large All-Round Delegations
+MAS,2,0.8820533643943079,Precision & Racket Nations
+MAW,0,0.8031811532119307,Small Delegations
+MDA,3,0.5196644151360514,Combat Sports Nations
+MDV,0,0.549783731236963,Small Delegations
+MEX,2,0.46175068312765266,Precision & Racket Nations
+MGL,3,0.8331403125903905,Combat Sports Nations
+MHL,0,0.6976761151174158,Small Delegations
+MKD,3,0.42704843632056033,Combat Sports Nations
+MLI,1,0.9372332339150522,Team-Ball Nations
+MLT,0,0.6182247236178474,Small Delegations
+MNE,1,0.8315860683184203,Team-Ball Nations
+MON,0,0.519137198206349,Small Delegations
+MOZ,0,0.47562972153000393,Small Delegations
+MRI,2,0.537681704959665,Precision & Racket Nations
+MTN,0,0.7774314694411804,Small Delegations
+MYA,0,0.6205903946736296,Small Delegations
+NAM,0,0.6237737193744443,Small Delegations
+NCA,0,0.5235820193513953,Small Delegations
+NED,4,0.8482025681610882,Large All-Round Delegations
+NEP,2,0.454723657526791,Precision & Racket Nations
+NGR,1,0.5367254451863955,Team-Ball Nations
+NIG,3,0.4804334382769908,Combat Sports Nations
+NOR,4,0.5616193947321608,Large All-Round Delegations
+NRU,0,0.7309451057018864,Small Delegations
+NZL,4,0.8484074394889854,Large All-Round Delegations
+OMA,0,0.6635302821861356,Small Delegations
+PAK,0,0.601527659357134,Small Delegations
+PAN,0,0.5048632968852406,Small Delegations
+PAR,1,0.9104490890578264,Team-Ball Nations
+PER,4,0.32931835238647955,Large All-Round Delegations
+PHI,3,0.8103757912861664,Combat Sports Nations
+PLE,0,0.43036603728987105,Small Delegations
+PLW,0,0.8031811532119307,Small Delegations
+PNG,3,0.4804334382769908,Combat Sports Nations
+POL,4,0.5738230570166245,Large All-Round Delegations
+POR,2,0.573005743524213,Precision & Racket Nations
+PRK,3,0.5657180081348074,Combat Sports Nations
+PUR,1,0.5277920233260457,Team-Ball Nations
+QAT,0,0.34128797916308057,Small Delegations
+ROU,4,0.5297618446375546,Large All-Round Delegations
+RSA,4,0.7562952592224261,Large All-Round Delegations
+RWA,0,0.6464699751612017,Small Delegations
+SAM,1,0.7206239582326172,Team-Ball Nations
+SEN,0,0.40075360533782595,Small Delegations
+SEY,0,0.8031811532119307,Small Delegations
+SGP,2,0.7432321341673586,Precision & Racket Nations
+SKN,0,0.7327214721691063,Small Delegations
+SLE,0,0.6976761151174158,Small Delegations
+SLO,4,0.6980354364357299,Large All-Round Delegations
+SMR,0,0.46206498612923075,Small Delegations
+SOL,0,0.7774314694411804,Small Delegations
+SOM,0,0.7309451057018864,Small Delegations
+SRB,1,0.8488437402946829,Team-Ball Nations
+SRI,0,0.663993729735342,Small Delegations
+SSD,1,0.8874413941390444,Team-Ball Nations
+STP,0,0.5126823937169169,Small Delegations
+SUD,0,0.7500210631753893,Small Delegations
+SUI,4,0.5617456872886424,Large All-Round Delegations
+SUR,0,0.6089063724162457,Small Delegations
+SVK,2,0.6435079044257124,Precision & Racket Nations
+SWE,4,0.46788386908679164,Large All-Round Delegations
+SWZ,0,0.8031811532119307,Small Delegations
+SYR,3,0.43074691741107857,Combat Sports Nations
+TAN,0,0.563683781093533,Small Delegations
+TGA,0,0.6976761151174158,Small Delegations
+THA,2,0.8437243106610263,Precision & Racket Nations
+TJK,3,0.776358971662077,Combat Sports Nations
+TKM,0,0.4768348280798692,Small Delegations
+TLS,0,0.6976761151174158,Small Delegations
+TOG,0,0.6528792106732688,Small Delegations
+TPE,2,0.8219138639487861,Precision & Racket Nations
+TTO,5,0.8645278609949271,Athletics Specialists
+TUN,3,0.576249839764376,Combat Sports Nations
+TUR,3,0.5442076775568905,Combat Sports Nations
+TUV,0,0.659102480696519,Small Delegations
+UAE,3,0.48268914042485134,Combat Sports Nations
+UGA,5,0.9545073227796776,Athletics Specialists
+UKR,4,0.5551570962589715,Large All-Round Delegations
+URU,1,0.6565639948667064,Team-Ball Nations
+USA,4,0.8419795608665835,Large All-Round Delegations
+UZB,3,0.6819325982155611,Combat Sports Nations
+VAN,0,0.5014000873190599,Small Delegations
+VEN,3,0.7819716847932876,Combat Sports Nations
+VIE,2,0.660898372579354,Precision & Racket Nations
+VIN,0,0.7646337460175762,Small Delegations
+YEM,0,0.5582666927085315,Small Delegations
+ZAM,1,0.8398438691994798,Team-Ball Nations
+ZIM,0,0.637232046048589,Small Delegations

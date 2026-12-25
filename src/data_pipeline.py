@@ -7,11 +7,13 @@ do not accidentally train on post-event result columns.
 
 from __future__ import annotations
 
-import ast
+import ast, json
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
 
+import features
 import config
 
 
@@ -30,7 +32,19 @@ def _parse_code_list(value) -> list[str]:
         text = str(value).strip()
         if not text:
             return []
-        parsed = ast.literal_eval(text)
+        try:
+            parsed = ast.literal_eval(text)
+        except (SyntaxError, ValueError):
+            # A few raw athlete rows encode one-item lists without quotes,
+            # e.g. [Athletics] or [Men's 4 x 400m Relay].
+            if text.startswith("[") and text.endswith("]"):
+                item = text[1:-1].strip()
+                if item and "," not in item:
+                    parsed = [item]
+                else:
+                    raise
+            else:
+                raise
         values = list(parsed) if isinstance(parsed, (list, tuple, set)) else [parsed]
     return [str(item).strip() for item in values if pd.notna(item) and str(item).strip()]
 
@@ -245,6 +259,110 @@ def load_prediction_data(force_rebuild: bool = False) -> pd.DataFrame:
     df = build_prediction_data()
     save_prediction_data(df, cache_path)
     return df
+
+
+# =====================================================================
+# Country-level data for the clustering model
+# =====================================================================
+
+
+def _normalized_entropy(counts: pd.Series) -> float:
+    """Entropy of athletes across a country's disciplines, scaled to 0..1 (0 if only one sport)."""
+    p = counts / counts.sum()
+    h = -(p * np.log(p)).sum()
+    return float(h / np.log(len(counts))) if len(counts) > 1 else 0.0
+
+
+def load_cluster_athletes() -> pd.DataFrame:
+    """Athletes only (no alternates), with parsed disciplines/events, age and gender flag."""
+    athletes = _read_selected_columns(config.RAW_ATHLETES_PATH, config.CLUSTER_ATHLETE_COLUMNS)
+    athletes["disciplines"] = athletes["disciplines"].apply(_parse_code_list)
+    athletes["events"] = athletes["events"].apply(_parse_code_list)
+    athletes["birth_date"] = pd.to_datetime(athletes["birth_date"], errors="coerce")
+    athletes["age"] = (pd.Timestamp(config.OPENING_DAY) - athletes["birth_date"]).dt.days / 365.25
+    athletes["is_female"] = (athletes["gender"] == "Female").astype(int)
+    return athletes
+
+
+def build_country_data() -> tuple[pd.DataFrame, pd.Series]:
+    """Build the one-row-per-country table used for clustering.
+
+    Returns (country_table, global_share). `global_share` is the world-wide
+    sport-family mix used for smoothing; the app needs it to build what-if inputs.
+    Medal columns are kept for profiling/validation only, never as model features.
+    """
+    athletes = load_cluster_athletes()
+
+    # --- one row per athlete: size, gender, age ---
+    grouped = athletes.groupby("country_code")
+    country = pd.DataFrame(
+        {
+            "n_athletes": grouped.size(),
+            "pct_female": grouped["is_female"].mean(),
+            "avg_age": grouped["age"].mean(),
+        }
+    )
+
+    # --- one row per (athlete, discipline): breadth and concentration ---
+    pairs = athletes[["country_code", "disciplines"]].explode("disciplines")
+    per_sport = (
+        pairs.dropna(subset=["disciplines"])
+        .groupby(["country_code", "disciplines"]).size().rename("n").reset_index()
+    )
+    country["n_sports"] = per_sport.groupby("country_code")["disciplines"].nunique()
+    country["sport_entropy"] = per_sport.groupby("country_code")["n"].apply(_normalized_entropy)
+
+    events = athletes[["country_code", "events"]].explode("events")
+    country["n_events"] = events.groupby("country_code")["events"].nunique()
+
+    # --- sport-family mix, smoothed, plus its entropy ---
+    counts = features.family_counts(pairs)
+    global_share = features.global_share_from_counts(counts)
+    country = country.join(features.smooth_shares(counts, global_share))
+    country["mix_entropy"] = features.mix_entropy(country[config.SHARE_COLS])
+
+    # --- medals (profiling only) ---
+    medals = _read_selected_columns(config.RAW_MEDALS_TOTAL_PATH, config.MEDAL_TOTAL_COLUMNS)
+    medals = medals.set_index("country_code")
+    medal_cols = [c for c in config.MEDAL_TOTAL_COLUMNS if c != "country_code"]
+    country = country.join(medals[medal_cols], how="left")
+    country[medal_cols] = country[medal_cols].fillna(0)
+    country["medals_per_athlete"] = country["Total"] / country["n_athletes"]
+
+    # --- sanity checks: every model feature must be present and complete ---
+    model_cols = sorted({c for cols in config.FEATURE_SETS.values() for c in cols})
+    missing = country[model_cols].isna().sum()
+    if missing.any():
+        raise ValueError(f"Missing values in model features:\n{missing[missing > 0]}")
+
+    country.index.name = "country_code"
+    return country, global_share
+
+
+def save_country_data(country: pd.DataFrame, global_share: pd.Series) -> None:
+    """Write the country table (CSV) and the global sport mix (JSON)."""
+    config.PROCESSED_COUNTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    country.to_csv(config.PROCESSED_COUNTRY_PATH)
+    with open(config.PROCESSED_GLOBAL_SHARE_PATH, "w") as f:
+        json.dump(global_share.to_dict(), f, indent=2)
+
+
+def load_country_data(force_rebuild: bool = False) -> pd.DataFrame:
+    """Country table from the cached CSV, rebuilding it from the raw files if needed."""
+    needed = (config.PROCESSED_COUNTRY_PATH, config.PROCESSED_GLOBAL_SHARE_PATH)
+    if force_rebuild or not all(p.exists() for p in needed):
+        country, global_share = build_country_data()
+        save_country_data(country, global_share)
+        return country
+    return pd.read_csv(config.PROCESSED_COUNTRY_PATH, index_col="country_code")
+
+
+def load_global_share() -> pd.Series:
+    """World-wide sport-family mix saved next to the country table."""
+    if not config.PROCESSED_GLOBAL_SHARE_PATH.exists():
+        load_country_data(force_rebuild=True)
+    with open(config.PROCESSED_GLOBAL_SHARE_PATH) as f:
+        return pd.Series(json.load(f)).reindex(config.FAMILY_NAMES)
 
 
 def main() -> None:
