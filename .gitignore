@@ -1,3 +1,6 @@
 /data/raw/
 .venv
 data/processed/prediction_base.parquet
+__pycache__/
+wandb/
+.env
