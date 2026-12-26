@@ -152,7 +152,7 @@ CLUSTER_PROFILE_PATH = MODELS_DIR / "cluster_profile.csv"
 COUNTRY_CLUSTERS_PATH = MODELS_DIR / "country_clusters.csv"
 
 # --- Clustering experiment tracking (W&B) ---
-WANDB_PROJECT_CLUSTERING = WANDB_PROJECT   # unify with WANDB_PROJECT if the team agrees
+WANDB_PROJECT_CLUSTERING = WANDB_PROJECT  
 WANDB_DATASET_NAME = "country-profile"
 WANDB_CLUSTER_MODEL_NAME = "country-clustering"
-WANDB_REGISTRY_TARGET = None   # e.g. "wandb-registry-model/country-clustering" once the registry collection exists
+WANDB_REGISTRY_TARGET = "wandb-registry-country-clustering/country-clustering"   
