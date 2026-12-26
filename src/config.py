@@ -65,6 +65,8 @@ PREDICTION_COLUMNS = [
 
 MODEL_PATH = MODELS_DIR / "prediction_model.pkl"
 MODEL_COLUMNS_PATH = MODELS_DIR / "prediction_columns.pkl"
+COLOR_MODEL_PATH = MODELS_DIR / "medal_color_model.pkl"
+PREDICTION_CONFIG_PATH = MODELS_DIR / "prediction_config.json"
 
 # --- Reproducibility ---
 RANDOM_SEED = 42
@@ -73,6 +75,8 @@ RANDOM_SEED = 42
 TEST_SIZE = 0.2
 
 TARGET_COLUMN = "medaled"
+COLOR_TARGET_COLUMN = "medal_type"
+COLOR_CLASSES = ["Gold Medal", "Silver Medal", "Bronze Medal"]
 
 DEFAULT_MODEL_PARAMS = {
     "n_estimators": 200,
@@ -83,6 +87,87 @@ DEFAULT_MODEL_PARAMS = {
 
 WANDB_PROJECT = "olympics-prediction"
 WANDB_ENTITY = None  # set to your W&B team/username if using a shared entity
+
+# --- Prediction W&B tracking / registry (separate from clustering) ---
+WANDB_PROJECT_PREDICTION = WANDB_PROJECT
+WANDB_PREDICTION_MODEL_NAME = "medal-prediction"
+WANDB_PREDICTION_COLOR_MODEL_NAME = "medal-color-model"
+WANDB_PREDICTION_REGISTRY_TARGET = "wandb-registry-model/medal-prediction"
+
+# --- Prediction data contract (pre-event features only) ---
+# These are the only source columns needed to build model features.
+PREDICTION_INPUT_COLUMNS = [
+    "athlete_gender",
+    "birth_date",
+    "height",
+    "country_code",
+    "sport",
+    "event",
+    "event_gender",
+    "is_team_event",
+]
+
+# Rows without these fields are dropped from training (<0.1% of rows).
+PREDICTION_REQUIRED_COMPLETE_COLUMNS = ["birth_date", "athlete_gender"]
+PREDICTION_OPENING_DAY = "2024-07-26"
+
+# Weight is excluded: 97.67% missing and only observed for Rugby Sevens.
+PREDICTION_EXCLUDED_FEATURES = ["weight"]
+
+PREDICTION_BASE_NUMERIC_FEATURES = [
+    "age",
+    "height",
+    "height_missing",
+    "is_team_event",
+]
+PREDICTION_DELEGATION_FEATURES = [
+    "delegation_n_athletes",
+    "delegation_n_sports",
+    "delegation_n_events",
+    "delegation_team_event_share",
+    "delegation_female_share",
+]
+PREDICTION_NUMERIC_FEATURES = (
+    PREDICTION_BASE_NUMERIC_FEATURES + PREDICTION_DELEGATION_FEATURES
+)
+PREDICTION_CATEGORICAL_FEATURES = [
+    "athlete_gender",
+    "country_code",
+    "sport",
+    "sport_event",
+    "event_gender",
+]
+PREDICTION_FEATURES = PREDICTION_NUMERIC_FEATURES + PREDICTION_CATEGORICAL_FEATURES
+PREDICTION_HEIGHT_GROUP_COLUMNS = ["sport", "athlete_gender"]
+PREDICTION_GROUP_COLUMN = "athlete_code"
+
+# Must never appear in model features: targets, IDs, and post-event fields.
+PREDICTION_FORBIDDEN_FEATURE_COLUMNS = [
+    "medaled",
+    "medal_type",
+    "medal_code",
+    "medal_date",
+    "is_medallist",
+    "athlete_code",
+    "athlete_name",
+    "result",
+    "result_type",
+    "result_WLT",
+    "rank",
+    "score",
+    "time",
+    "start_order",
+    "stage",
+    "stage_code",
+    "event_stage",
+    "phase",
+    "status",
+    "Gold Medal",
+    "Silver Medal",
+    "Bronze Medal",
+    "Total",
+    "medals_total",
+]
 
 # --- Inference defaults ---
 PREDICTION_THRESHOLD = 0.5
