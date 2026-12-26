@@ -1,0 +1,79 @@
+{
+  "model_name": "medal-prediction",
+  "binary_model": "xgboost",
+  "binary_params": {
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "n_estimators": 250,
+    "min_child_weight": 3,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "scale_pos_weight": 4.855292,
+    "objective": "binary:logistic",
+    "eval_metric": "aucpr",
+    "tree_method": "hist",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "threshold": 0.685022,
+  "color_model": "xgboost",
+  "color_model_name": "medal-color-model",
+  "color_classes": [
+    "Gold Medal",
+    "Silver Medal",
+    "Bronze Medal"
+  ],
+  "feature_columns": [
+    "age",
+    "height",
+    "height_missing",
+    "is_team_event",
+    "delegation_n_athletes",
+    "delegation_n_sports",
+    "delegation_n_events",
+    "delegation_team_event_share",
+    "delegation_female_share",
+    "athlete_gender",
+    "country_code",
+    "sport",
+    "sport_event",
+    "event_gender"
+  ],
+  "numeric_features": [
+    "age",
+    "height",
+    "height_missing",
+    "is_team_event",
+    "delegation_n_athletes",
+    "delegation_n_sports",
+    "delegation_n_events",
+    "delegation_team_event_share",
+    "delegation_female_share"
+  ],
+  "categorical_features": [
+    "athlete_gender",
+    "country_code",
+    "sport",
+    "sport_event",
+    "event_gender"
+  ],
+  "height_group_columns": [
+    "sport",
+    "athlete_gender"
+  ],
+  "delegation_profile_path": "models/delegation_profile.csv",
+  "random_seed": 42,
+  "split": {
+    "strategy": "athlete-grouped StratifiedGroupKFold holdout (fold 0, ~80/20)",
+    "seed": 42,
+    "test_size": 0.2,
+    "train_rows": 10844,
+    "test_rows": 2710,
+    "train_athletes": 8743,
+    "test_athletes": 2187,
+    "test_positive_rate": 0.170849,
+    "event_groups": 329
+  },
+  "trained_at_utc": "2026-12-26T20:38:00Z"
+}

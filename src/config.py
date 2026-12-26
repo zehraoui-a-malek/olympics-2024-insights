@@ -67,6 +67,9 @@ MODEL_PATH = MODELS_DIR / "prediction_model.pkl"
 MODEL_COLUMNS_PATH = MODELS_DIR / "prediction_columns.pkl"
 COLOR_MODEL_PATH = MODELS_DIR / "medal_color_model.pkl"
 PREDICTION_CONFIG_PATH = MODELS_DIR / "prediction_config.json"
+PREDICTION_DELEGATION_PATH = MODELS_DIR / "delegation_profile.csv"
+PREDICTION_METRICS_PATH = MODELS_DIR / "prediction_metrics.json"
+PREDICTION_EVALUATION_PATH = PROJECT_ROOT / "docs" / "prediction_evaluation.md"
 
 # --- Reproducibility ---
 RANDOM_SEED = 42
@@ -93,6 +96,7 @@ WANDB_PROJECT_PREDICTION = WANDB_PROJECT
 WANDB_PREDICTION_MODEL_NAME = "medal-prediction"
 WANDB_PREDICTION_COLOR_MODEL_NAME = "medal-color-model"
 WANDB_PREDICTION_REGISTRY_TARGET = "wandb-registry-model/medal-prediction"
+WANDB_PREDICTION_DATASET_NAME = "prediction-base"
 
 # --- Prediction data contract (pre-event features only) ---
 # These are the only source columns needed to build model features.
