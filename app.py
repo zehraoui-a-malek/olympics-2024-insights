@@ -14,14 +14,21 @@ shared shell. Run locally with:
 from __future__ import annotations
 
 import os
+import sys
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import gradio as gr
 
-import predict
-import viz
-from viz import ALL_FILTER
+# Make `src/` importable when running `python app.py` from the repo root.
+SRC_DIR = Path(__file__).resolve().parent / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+import predict  # noqa: E402
+import viz  # noqa: E402
+from viz import ALL_FILTER  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
