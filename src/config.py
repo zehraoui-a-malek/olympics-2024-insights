@@ -71,6 +71,12 @@ PREDICTION_DELEGATION_PATH = MODELS_DIR / "delegation_profile.csv"
 PREDICTION_METRICS_PATH = MODELS_DIR / "prediction_metrics.json"
 PREDICTION_EVALUATION_PATH = PROJECT_ROOT / "docs" / "prediction_evaluation.md"
 
+# --- SHAP explainability artifacts ---
+SHAP_GLOBAL_IMPORTANCE_PATH = MODELS_DIR / "shap_global_importance.csv"
+SHAP_GLOBAL_PLOT_PATH = PROJECT_ROOT / "docs" / "shap_global_importance.png"
+SHAP_MAX_SAMPLES = 1000
+SHAP_TOP_N = 20
+
 # --- Reproducibility ---
 RANDOM_SEED = 42
 

@@ -1,6 +1,6 @@
 # Prediction Model Evaluation Summary
 
-Generated: 2026-12-26T20:38:00Z
+Generated: 2026-12-26T20:59:53Z
 
 ## Setup
 
@@ -43,6 +43,51 @@ Test per-class metrics (xgboost):
 
 - 5-fold StratifiedGroupKFold by `sport_event` (unseen events): mean PR-AUC **0.3921**, mean ROC-AUC **0.7131**
 - OOF @0.5: PR-AUC 0.3831, ROC-AUC 0.7125
+
+## SHAP explainability (global)
+
+- Explainer: `TreeExplainer` on 1,000 test rows; base value 0.0926; 591 transformed features.
+- Full table: `models/shap_global_importance.csv`; plot: `docs/shap_global_importance.png`.
+
+Top transformed features by mean absolute SHAP value:
+
+| Rank | Feature | Group | Mean abs SHAP |
+|---:|---|---|---:|
+| 1 | Delegation events | delegation_n_events | 0.4139 |
+| 2 | Team event | is_team_event | 0.2566 |
+| 3 | Age (years) | age | 0.1700 |
+| 4 | Delegation female share | delegation_female_share | 0.1545 |
+| 5 | Delegation athletes | delegation_n_athletes | 0.1504 |
+| 6 | Sport = Athletics | sport | 0.1153 |
+| 7 | Delegation team-event share | delegation_team_event_share | 0.1151 |
+| 8 | Delegation sports | delegation_n_sports | 0.0968 |
+| 9 | Sport = Swimming | sport | 0.0941 |
+| 10 | Height (cm) | height | 0.0610 |
+| 11 | Country/NOC = EGY | country_code | 0.0413 |
+| 12 | Sport = Wrestling | sport | 0.0381 |
+| 13 | Event gender = M | event_gender | 0.0379 |
+| 14 | Height missing | height_missing | 0.0302 |
+| 15 | Country/NOC = POL | country_code | 0.0270 |
+| 16 | Sport = Tennis | sport | 0.0258 |
+| 17 | Sport = Boxing | sport | 0.0244 |
+| 18 | Country/NOC = GBR | country_code | 0.0239 |
+| 19 | Sport = Equestrian | sport | 0.0219 |
+| 20 | Country/NOC = CAN | country_code | 0.0205 |
+
+Top grouped raw features (sum of mean abs SHAP across encoded columns):
+
+| Rank | Feature group | Grouped mean abs SHAP | Encoded columns |
+|---:|---|---:|---:|
+| 1 | Sport | 0.6073 | 45 |
+| 2 | Sport + event | 0.4485 | 329 |
+| 3 | Delegation events | 0.4139 | 1 |
+| 4 | Country/NOC | 0.3991 | 202 |
+| 5 | Team event | 0.2566 | 1 |
+| 6 | Age (years) | 0.1700 | 1 |
+| 7 | Delegation female share | 0.1545 | 1 |
+| 8 | Delegation athletes | 0.1504 | 1 |
+| 9 | Delegation team-event share | 0.1151 | 1 |
+| 10 | Delegation sports | 0.0968 | 1 |
 
 ## Why this model
 

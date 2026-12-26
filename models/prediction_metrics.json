@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T20:38:00Z",
+  "generated_at_utc": "2026-12-26T20:59:53Z",
   "dataset": {
     "rows_modelled": 13554,
     "dropped_incomplete_rows": 14,
@@ -707,5 +707,226 @@
       },
       "predicted_positive": 4308
     }
+  },
+  "shap_explainability": {
+    "explainer": "TreeExplainer",
+    "n_samples": 1000,
+    "max_samples": 1000,
+    "n_features": 591,
+    "base_value": 0.092587,
+    "top_features": [
+      {
+        "feature": "num__delegation_n_events",
+        "readable_feature": "Delegation events",
+        "feature_group": "delegation_n_events",
+        "mean_abs_shap": 0.413919,
+        "mean_shap": -0.108894
+      },
+      {
+        "feature": "num__is_team_event",
+        "readable_feature": "Team event",
+        "feature_group": "is_team_event",
+        "mean_abs_shap": 0.256649,
+        "mean_shap": -0.069088
+      },
+      {
+        "feature": "num__age",
+        "readable_feature": "Age (years)",
+        "feature_group": "age",
+        "mean_abs_shap": 0.169979,
+        "mean_shap": -0.080322
+      },
+      {
+        "feature": "num__delegation_female_share",
+        "readable_feature": "Delegation female share",
+        "feature_group": "delegation_female_share",
+        "mean_abs_shap": 0.15452,
+        "mean_shap": -0.086482
+      },
+      {
+        "feature": "num__delegation_n_athletes",
+        "readable_feature": "Delegation athletes",
+        "feature_group": "delegation_n_athletes",
+        "mean_abs_shap": 0.150386,
+        "mean_shap": -0.098428
+      },
+      {
+        "feature": "cat__sport_Athletics",
+        "readable_feature": "Sport = Athletics",
+        "feature_group": "sport",
+        "mean_abs_shap": 0.115256,
+        "mean_shap": -0.033169
+      },
+      {
+        "feature": "num__delegation_team_event_share",
+        "readable_feature": "Delegation team-event share",
+        "feature_group": "delegation_team_event_share",
+        "mean_abs_shap": 0.115132,
+        "mean_shap": -0.059065
+      },
+      {
+        "feature": "num__delegation_n_sports",
+        "readable_feature": "Delegation sports",
+        "feature_group": "delegation_n_sports",
+        "mean_abs_shap": 0.096784,
+        "mean_shap": -0.040543
+      },
+      {
+        "feature": "cat__sport_Swimming",
+        "readable_feature": "Sport = Swimming",
+        "feature_group": "sport",
+        "mean_abs_shap": 0.094144,
+        "mean_shap": -0.018486
+      },
+      {
+        "feature": "height__height",
+        "readable_feature": "Height (cm)",
+        "feature_group": "height",
+        "mean_abs_shap": 0.060983,
+        "mean_shap": -0.033383
+      },
+      {
+        "feature": "cat__country_code_EGY",
+        "readable_feature": "Country/NOC = EGY",
+        "feature_group": "country_code",
+        "mean_abs_shap": 0.041262,
+        "mean_shap": -0.025931
+      },
+      {
+        "feature": "cat__sport_Wrestling",
+        "readable_feature": "Sport = Wrestling",
+        "feature_group": "sport",
+        "mean_abs_shap": 0.038128,
+        "mean_shap": -0.006979
+      },
+      {
+        "feature": "cat__event_gender_M",
+        "readable_feature": "Event gender = M",
+        "feature_group": "event_gender",
+        "mean_abs_shap": 0.037936,
+        "mean_shap": -0.009475
+      },
+      {
+        "feature": "num__height_missing",
+        "readable_feature": "Height missing",
+        "feature_group": "height_missing",
+        "mean_abs_shap": 0.030191,
+        "mean_shap": -0.011924
+      },
+      {
+        "feature": "cat__country_code_POL",
+        "readable_feature": "Country/NOC = POL",
+        "feature_group": "country_code",
+        "mean_abs_shap": 0.027023,
+        "mean_shap": 0.002514
+      },
+      {
+        "feature": "cat__sport_Tennis",
+        "readable_feature": "Sport = Tennis",
+        "feature_group": "sport",
+        "mean_abs_shap": 0.025823,
+        "mean_shap": -0.004923
+      },
+      {
+        "feature": "cat__sport_Boxing",
+        "readable_feature": "Sport = Boxing",
+        "feature_group": "sport",
+        "mean_abs_shap": 0.024384,
+        "mean_shap": -0.01296
+      },
+      {
+        "feature": "cat__country_code_GBR",
+        "readable_feature": "Country/NOC = GBR",
+        "feature_group": "country_code",
+        "mean_abs_shap": 0.023938,
+        "mean_shap": -0.009487
+      },
+      {
+        "feature": "cat__sport_Equestrian",
+        "readable_feature": "Sport = Equestrian",
+        "feature_group": "sport",
+        "mean_abs_shap": 0.021907,
+        "mean_shap": -0.003863
+      },
+      {
+        "feature": "cat__country_code_CAN",
+        "readable_feature": "Country/NOC = CAN",
+        "feature_group": "country_code",
+        "mean_abs_shap": 0.020544,
+        "mean_shap": 0.000205
+      }
+    ],
+    "top_groups": [
+      {
+        "feature_group": "sport",
+        "readable_feature": "Sport",
+        "mean_abs_shap": 0.607298,
+        "mean_shap": -0.153375,
+        "n_columns": 45
+      },
+      {
+        "feature_group": "sport_event",
+        "readable_feature": "Sport + event",
+        "mean_abs_shap": 0.448533,
+        "mean_shap": -0.146197,
+        "n_columns": 329
+      },
+      {
+        "feature_group": "delegation_n_events",
+        "readable_feature": "Delegation events",
+        "mean_abs_shap": 0.413919,
+        "mean_shap": -0.108894,
+        "n_columns": 1
+      },
+      {
+        "feature_group": "country_code",
+        "readable_feature": "Country/NOC",
+        "mean_abs_shap": 0.399112,
+        "mean_shap": -0.104364,
+        "n_columns": 202
+      },
+      {
+        "feature_group": "is_team_event",
+        "readable_feature": "Team event",
+        "mean_abs_shap": 0.256649,
+        "mean_shap": -0.069088,
+        "n_columns": 1
+      },
+      {
+        "feature_group": "age",
+        "readable_feature": "Age (years)",
+        "mean_abs_shap": 0.169979,
+        "mean_shap": -0.080322,
+        "n_columns": 1
+      },
+      {
+        "feature_group": "delegation_female_share",
+        "readable_feature": "Delegation female share",
+        "mean_abs_shap": 0.15452,
+        "mean_shap": -0.086482,
+        "n_columns": 1
+      },
+      {
+        "feature_group": "delegation_n_athletes",
+        "readable_feature": "Delegation athletes",
+        "mean_abs_shap": 0.150386,
+        "mean_shap": -0.098428,
+        "n_columns": 1
+      },
+      {
+        "feature_group": "delegation_team_event_share",
+        "readable_feature": "Delegation team-event share",
+        "mean_abs_shap": 0.115132,
+        "mean_shap": -0.059065,
+        "n_columns": 1
+      },
+      {
+        "feature_group": "delegation_n_sports",
+        "readable_feature": "Delegation sports",
+        "mean_abs_shap": 0.096784,
+        "mean_shap": -0.040543,
+        "n_columns": 1
+      }
+    ]
   }
 }

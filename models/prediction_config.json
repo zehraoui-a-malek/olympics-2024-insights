@@ -63,6 +63,8 @@
     "athlete_gender"
   ],
   "delegation_profile_path": "models/delegation_profile.csv",
+  "shap_global_importance_path": "models/shap_global_importance.csv",
+  "shap_global_plot_path": "docs/shap_global_importance.png",
   "random_seed": 42,
   "split": {
     "strategy": "athlete-grouped StratifiedGroupKFold holdout (fold 0, ~80/20)",
@@ -75,5 +77,5 @@
     "test_positive_rate": 0.170849,
     "event_groups": 329
   },
-  "trained_at_utc": "2026-12-26T20:38:00Z"
+  "trained_at_utc": "2026-12-26T20:59:53Z"
 }
